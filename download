@@ -1,0 +1,11 @@
+# Build output
+build/
+out/
+bin/CalculatorTests.exe
+*.o
+*.obj
+
+# IDE
+.vs/
+.vscode/
+*.user
