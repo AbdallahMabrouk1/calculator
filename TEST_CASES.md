@@ -1,6 +1,6 @@
 # Test cases and expected results
 
-Source: `tests/CalculatorTests.cpp`. Actual output of the last run (g++ 13, Linux):
+Source: `CalculatorTests.cpp`. Actual output of the last run (g++ 13, Linux):
 
 Key letters used in the tests: r = 1/x, s = square, q = square root, n = +/-, C, E = CE, M = MS, P = M+, S = M-, R = MR, L = MC.
 

@@ -6,17 +6,17 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # The engine has no GUI code, so the tests build on any system.
 add_library(engine
-    src/Calculator.cpp
-    src/BinaryOperations.cpp
-    src/UnaryOperations.cpp
-    src/KeyboardHandler.cpp)
-target_include_directories(engine PUBLIC include)
+    Calculator.cpp
+    BinaryOperations.cpp
+    UnaryOperations.cpp
+    KeyboardHandler.cpp)
+target_include_directories(engine PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
-add_executable(CalculatorTests tests/CalculatorTests.cpp)
+add_executable(CalculatorTests CalculatorTests.cpp)
 target_link_libraries(CalculatorTests engine)
 
 if(WIN32)
-    add_executable(Calculator WIN32 src/CalculatorGUI.cpp src/main.cpp)
+    add_executable(Calculator WIN32 CalculatorGUI.cpp main.cpp)
     target_link_libraries(Calculator engine gdi32 user32)
 endif()
 
