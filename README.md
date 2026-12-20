@@ -3,7 +3,7 @@
 A Windows-style **Standard Calculator** written in **C++17** with the native **Win32 API**.
 The calculation engine is fully separated from the GUI, so it is easy to read, extend and test.
 
-![Calculator screenshot](1_chain_running.png)
+![Calculator screenshot](screenshots/1_chain_running.png)
 
 ## Features
 
@@ -21,17 +21,17 @@ The calculation engine is fully separated from the GUI, so it is easy to read, e
 
 | Running chain | Result | Divide by zero |
 |---|---|---|
-| ![](1_chain_running.png) | ![](2_chain_result.png) | ![](3_divide_by_zero.png) |
+| ![](screenshots/1_chain_running.png) | ![](screenshots/2_chain_result.png) | ![](screenshots/3_divide_by_zero.png) |
 
 | Square root | Decimal and memory |
 |---|---|
-| ![](4_square_root.png) | ![](5_decimal_and_memory.png) |
+| ![](screenshots/4_square_root.png) | ![](screenshots/5_decimal_and_memory.png) |
 
 > The screenshots were taken by running the Windows `.exe` under Wine on Linux, using a substitute for the Segoe UI font. On a real Windows PC the look is closer to the system calculator.
 
 ## Quick start
 
-**Just run it (Windows 64-bit):** download or clone the repo and double-click `Calculator.exe`.
+**Just run it (Windows 64-bit):** download or clone the repo and double-click `bin/Calculator.exe`.
 Windows may show an "unsigned program" warning.
 
 ### Build from source
@@ -75,22 +75,23 @@ The GUI target (`Calculator`) is only built on Windows.
 ## Project structure
 
 ```
-calculator/
-├── Operation.h            Abstract base class + CalculatorError
-├── BinaryOperations.h     Addition, Subtraction, Multiplication, Division
-├── UnaryOperations.h      Reciprocal, Square, SquareRoot, Negate, Percent
-├── Calculator.h           Calculation engine
-├── KeyboardHandler.h      Keys -> engine calls
-├── CalculatorGUI.h        Win32 window
-├── *.cpp                  Implementations + main.cpp
-├── CalculatorTests.cpp    Engine tests
-├── Calculator.exe         Prebuilt Windows executable
-├── 1_*.png ... 5_*.png    Screenshots
+CalculatorProject/
+├── include/                 Headers
+│   ├── Operation.h          Abstract base class + CalculatorError
+│   ├── BinaryOperations.h   Addition, Subtraction, Multiplication, Division
+│   ├── UnaryOperations.h    Reciprocal, Square, SquareRoot, Negate, Percent
+│   ├── Calculator.h         Calculation engine
+│   ├── KeyboardHandler.h    Keys -> engine calls
+│   └── CalculatorGUI.h      Win32 window
+├── src/                     Implementations + main.cpp
+├── tests/CalculatorTests.cpp
+├── screenshots/
+├── bin/Calculator.exe       Prebuilt Windows executable
 ├── CMakeLists.txt
 ├── build.bat
 ├── UML_Diagram.png
 ├── TEST_CASES.md
-└── ROADMAP.md             Step-by-step build guide (Arabic)
+└── ROADMAP.md               Step-by-step build guide (Arabic)
 ```
 
 ## Design (OOP concepts)
